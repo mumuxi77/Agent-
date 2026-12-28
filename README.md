@@ -1,6 +1,6 @@
 # 人工审核交互对照表
 
-[打开在线演示](https://mumuxi77.github.io/agent-review-patterns/) · [查看完整长图](images/overview.png) · [查看 12 张会话详情图](images/sessions/)
+[打开在线演示](https://mumuxi77.github.io/Agent-/) · [查看完整长图](images/overview.png) · [查看 12 张会话详情图](images/sessions/)
 
 拖动页面上方的滑块，观察两段会话滚动时卡片的位置变化。左侧的命令授权留在输入框上方，右侧的审核结果随消息移动。
 
