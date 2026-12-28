@@ -1,5 +1,11 @@
 # Agent 会话交互设计
 
+## Agent 会话交互三方案对照表
+
+[打开对照表与交互 Demo](https://mumuxi77.github.io/Agent-/comparison/) · [直接体验三种方案](https://mumuxi77.github.io/Agent-/comparison/#lab) · [离线网页](comparison/index.html)
+
+用同一份访谈简报对比结构化、对话式和组合式交互的优缺点与适用场景。电脑宽屏可三栏同步体验，窄屏可切换方案。试试回看历史、调整计划和选择是否发布。所有操作均为模拟。
+
 ## 思维链、任务规划与执行过程
 
 [打开交互对照表](https://mumuxi77.github.io/Agent-/process/) · [完整长图](process/images/overview.png) · [9 张会话详情图](process/images/sessions/) · [离线网页](process/index.html)
