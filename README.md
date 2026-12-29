@@ -1,5 +1,11 @@
 # Agent 会话交互设计
 
+## 智能工作台 V4.1
+
+[打开方案介绍与交互演示](https://mumuxi77.github.io/Agent-/workbench/) · [离线网页](workbench/index.html)
+
+以聚光为例，体验 AI 如何提示风险、多岗位卡片如何合并去重，以及管理员如何预览并发布岗位方案。演示使用模拟数据。
+
 ## 会话附件与右侧预览交互对照表
 
 [打开完整对照表](https://mumuxi77.github.io/Agent-/attachments/) · [文件角色判断 Demo](https://mumuxi77.github.io/Agent-/attachments/#role-demo) · [附件与预览联动 Demo](https://mumuxi77.github.io/Agent-/attachments/#lab) · [离线网页](attachments/index.html)
