@@ -1,5 +1,11 @@
 # Agent 会话交互设计
 
+## 会话附件与右侧预览交互对照表
+
+[打开完整对照表](https://mumuxi77.github.io/Agent-/attachments/) · [文件角色判断 Demo](https://mumuxi77.github.io/Agent-/attachments/#role-demo) · [附件与预览联动 Demo](https://mumuxi77.github.io/Agent-/attachments/#lab) · [离线网页](attachments/index.html)
+
+对比三种附件展示方式和右侧预览的打开时机。切换「只要简报」「附明细备查」「先验收明细」等场景，观察同一份明细如何随交付要求变为中间文档、辅助成果或阶段性主成果，以及预览区如何响应。
+
 ## Agent 会话交互三方案对照表
 
 [打开对照表与交互 Demo](https://mumuxi77.github.io/Agent-/comparison/) · [直接体验三种方案](https://mumuxi77.github.io/Agent-/comparison/#lab) · [离线网页](comparison/index.html)

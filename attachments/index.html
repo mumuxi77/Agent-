@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>会话附件与右侧预览交互对照表</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#19283c;background:white;-webkit-font-smoothing:antialiased}button{appearance:none;font:inherit;cursor:pointer;color:inherit;background:none;border:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;white-space:nowrap;transition:background .14s,color .14s}button:focus-visible{outline:3px solid #5794eb;outline-offset:1px}button:disabled{opacity:.44;cursor:default}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;vertical-align:middle;flex:none}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(25px,2.45vw,34px);font-weight:700;letter-spacing:-.6px;line-height:1.4}h2{font-size:23px;letter-spacing:-.35px;line-height:1.4}
+.a{--ink:#6740b8;--tint:#f3efff;--mid:#d9c9fa}.b{--ink:#106f64;--tint:#e7f6f1;--mid:#bae4dc}.hy{--ink:#2a56b4;--tint:#ecf3ff;--mid:#c6d9fc}
+main{max-width:1570px;margin:auto;padding:32px clamp(18px,3.2vw,54px) 0}
+.row,.spread,.title,.actions,.scheme,.explain,.tags,.sample,.switch,.transport,footer{display:flex;align-items:center;gap:10px}.spread,footer{justify-content:space-between}
+.tag{font-size:12px;display:inline-flex;align-items:center;gap:6px;color:#637186;background:#f2f4f8;border-radius:6px;padding:3px 8px;white-space:nowrap;font-weight:500}
+.lead{font-size:16px;color:#52627a;margin-top:6px}
+.btn{font-size:14px;font-weight:550;padding:9px 15px;border:1px solid #dbe1eb;border-radius:9px;line-height:1.52;background:white}.btn:hover:not(:disabled){background:#f1f5fa}.primary{background:#223349;border-color:#223349;color:white}.primary:hover:not(:disabled){background:#364b68}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:23px 0 21px}
+article{border-radius:13px;padding:18px 19px 13px;background:var(--tint)}
+.scheme{gap:16px;align-items:center}.scheme>svg{width:86px;height:64px;color:var(--ink);filter:drop-shadow(0 2px 2px #22334909)}
+.scheme h3{font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:650}
+.scheme p{font-size:14px;color:#33445a}
+.sample{justify-content:space-between;margin-top:15px;border-top:1px solid var(--mid);padding-top:10px;font-size:13px;color:var(--ink)}
+.sample button{font-weight:600;border-radius:7px;padding:5px 10px;background:#ffffffdf}.sample button:hover{box-shadow:0 2px 6px #1a37541c;background:#fff}.sample button svg{width:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}col:first-child{width:13.6%}
+th,td{vertical-align:top;text-align:left;padding:16px 20px;border-bottom:1px solid #e0e5ed}thead th{font-size:16px;color:white;font-weight:560;padding-block:12px;background:#223349;border:0;position:sticky;z-index:3;top:0}
+thead th:first-child{border-radius:10px 0 0 10px}thead th:last-child{border-radius:0 10px 10px 0}thead th i{background:var(--mid);width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:9px}tbody th{font-weight:600;font-size:15px;background:#f8f9fc}tbody th svg{margin-right:7px;color:#667991;position:relative;top:-1px}tbody td{color:#344257}tbody td+td{border-left:1px solid #edf0f4}
+td strong{color:#1f3047;font-weight:600}td small{display:block;font-size:14px;color:#617087;margin-top:4px}
+ul{list-style:none;padding:0}li{position:relative;padding-left:14px}li:before{content:"";background:var(--ink);position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%}li+li{margin-top:6px}td .tags{gap:5px;flex-wrap:wrap;margin-top:9px}.tags span{font-size:13px;color:var(--ink);background:var(--tint);padding:2px 8px;border-radius:5px}
+td .inlink{font-size:14px;color:var(--ink);font-weight:600;margin:0 0 3px}td .inlink:hover{text-decoration:underline}.note{margin:13px 0 28px;color:#62728b;font-size:13px}
+#lab{padding:18px 0 0;scroll-margin-top:0;min-height:94dvh;border-top:1px solid #dee4ee}
+#lab .lead{font-size:14px;margin:4px 0 0}
+.switch{background:#eff2f6;padding:4px;border-radius:10px;gap:2px}.switch button{font-size:13px;color:#59677b;border-radius:7px;padding:5px 13px}.switch button:hover{background:#ffffff90}.switch [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #172f5c18;color:#203148;font-weight:600}
+.mini{padding:6px 10px;font-size:13px;border-radius:8px}.transport{gap:6px}
+.tabs{display:flex;gap:5px;align-items:stretch;overflow:auto;scrollbar-width:none;justify-content:space-between;border-block:1px solid #e4e8ef;margin:14px 0 11px}.tabs button{font-size:13px;color:#617085;gap:7px;padding:11px 4px 9px;border-bottom:3px solid transparent}.tabs i{font-size:11px;line-height:20px;width:20px;background:#eff2f6;border-radius:50%;font-style:normal;font-weight:600}.tabs button:hover{background:#f7f9fb}.tabs [aria-current=step]{border-color:#315ebc;color:#2a56b4;font-weight:600}.tabs [aria-current=step] i{background:#315ebc;color:white}
+.explain{font-size:14px;line-height:1.5;color:#415571}.explain svg{color:#355ebb}
+#players{display:flex;gap:13px;justify-content:center;margin:12px 0 14px}
+iframe{display:block;flex:1;min-width:0;max-width:1120px;border-radius:14px;border:0;width:100%;height:clamp(528px,calc(100dvh - 217px),860px);background:#f4f6fa;box-shadow:0 2px 8px #14264108}
+#players.single iframe{max-width:1120px}
+[hidden]{display:none!important}
+footer{font-size:13px;color:#67778b;border-top:1px solid #e0e5ed;padding:16px 0 22px}
+.link{font-size:13px;color:#526780}.link:hover{color:#245cc0;text-decoration:underline}.backtop{margin-left:6px}
+.mobileonly{display:none}
+@media(max-width:1150px){.scheme{gap:10px}.scheme>svg{width:65px}.scheme h3{font-size:17px}.scheme p{font-size:13px}article{padding:13px 12px}.sample{font-size:12px}.sample button{padding:4px 7px}td,th{padding:13px 14px}body{font-size:14px}.tabs button{font-size:12px;gap:5px}.tabs{gap:9px}.explain{font-size:13px}.transport .btn{padding-inline:8px}.switch button{padding-inline:10px}#players{gap:8px}.explain{max-width:45%}tbody th svg{display:none}}
+@media(max-width:1000px){[data-view=all]{display:none}.explain{max-width:100%}.bar{flex-wrap:wrap}.tabs i{display:none}.cards{gap:8px}.scheme>svg{width:52px}.scheme h3{font-size:16px}.sample>span{display:none}.sample{margin-top:10px}.sample button{width:100%}.labtitle{flex-wrap:wrap}.tabs{gap:15px}.transport{flex-wrap:wrap}.scheme p{font-size:12px}}
+@media(max-width:760px){main{padding:17px 14px 0}.heading{flex-wrap:wrap}.title{gap:6px}.heading .lead{font-size:14px}.heading .btn{padding:7px 12px;font-size:13px}.cards{grid-template-columns:1fr;margin:16px 0}.scheme>svg{width:54px;height:42px}.scheme h3{font-size:16px;margin:0}.scheme p{font-size:12px}.scheme{gap:10px}article{padding:11px;display:flex;align-items:center;justify-content:space-between;gap:5px}.sample{padding:0;margin:0;border:0}.sample button{font-size:12px}.sample button svg{display:none}
+table,tbody,tr,th,td{display:block;width:100%}thead,colgroup{display:none}tr{margin-bottom:13px;border-radius:10px;overflow:hidden;border:1px solid #e1e6ed}tbody th{background:#223349;color:white;padding:8px 14px;font-size:15px}td{padding:11px 14px;border-left:0!important}td:last-child{border:0}td:before{content:attr(data-name);display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--ink)}.lead{font-size:14px}.tag{font-size:11px;padding:2px 5px}.actions{width:100%;justify-content:space-between}.switch{flex:1}.switch button{flex:1}.tabs{margin:9px 0}.tabs i{display:inline-block}.tabs button{padding:7px 3px 6px}#lab{padding-top:10px}h2{font-size:19px}.transport{width:100%;justify-content:space-between;gap:4px}.transport .mini{font-size:12px;padding:6px 8px}.transport .mini svg{width:14px}.labtitle .lead{font-size:12px}.explain svg{display:none}.explain{font-size:12px}.transport .skip{display:none}footer{display:block}#players{margin-top:8px}iframe{height:clamp(440px,calc(100dvh - 277px),730px)}.backtop{font-size:12px}.switch button{padding:4px 6px}.mobileonly{display:inline}.desktoponly{display:none}.note{margin-bottom:15px}}
+@media(max-width:380px){.scheme>svg{display:none}.transport .mini{padding-inline:6px}.title .tag{display:none}.transport{gap:2px}.transport .mini svg{display:none}.backtop{display:none}}
+@media print{#lab,.sample button,.heading button,footer button{display:none}main{padding:0}thead th{position:static}body{font-size:11pt}tr{break-inside:avoid}}
+
+:root{--blue:#285bc0;--border:#dfe5ed;--muted:#65758b;--dark:#223349}
+html{scroll-behavior:auto}body{background:#fff}main{max-width:1540px}
+[hidden]{display:none!important}.btn,.switch button,.sample button{font-weight:550}
+.cards{gap:16px}article{padding:15px 18px 13px}
+article h3{font-size:18px;color:var(--ink);letter-spacing:-.25px}
+article h3 small{font-size:12px;opacity:.8;font-variant-numeric:tabular-nums;margin-right:10px}
+.showcase{width:100%;background:white;border-radius:9px;padding:12px 14px;margin-top:10px;height:102px;white-space:normal;text-align:left;color:#293a52;border:1px solid transparent;box-shadow:0 1px 3px #293e6710;font-size:14px;line-height:1.58}
+.showcase:hover{border-color:var(--mid);box-shadow:0 3px 9px #22334912}
+.showcase .mini-file{width:100%;max-width:332px;margin:0}
+.inline{color:var(--blue);font-weight:550;display:inline;white-space:normal;overflow-wrap:anywhere;text-align:left;font-size:inherit}
+.inline svg{margin-right:4px;vertical-align:-3px}
+.inline:hover{text-decoration:underline;background:none}
+.sample{margin:10px 0 0;border:0;padding:0}
+.sample button{background:none;padding:2px 5px;font-size:13px}
+.mini-file{display:flex;align-items:center;gap:11px;line-height:1.5;min-width:0}
+.identity{flex:1;min-width:0;text-align:left;color:#1c2e45;display:flex;flex-direction:column;gap:3px}
+.identity b{font-weight:600;font-size:14px;overflow-wrap:anywhere;white-space:normal}
+.identity small{color:var(--muted);font-size:12px;font-weight:400}
+.filemark{display:grid;place-items:center;flex:none;width:39px;height:44px;border-radius:9px;background:#ebf2ff;color:#3464c2}
+.filemark svg{width:24px;height:24px}
+.filemark.csv{color:#157462;background:#e2f5ee}
+.mini-file>svg{color:#687994}
+.smallpage{width:34%;max-width:112px;flex:none;overflow:hidden;border-radius:5px;box-shadow:0 1px 5px #18335925}
+tbody td,tbody th{padding-block:14px}
+tbody th{white-space:nowrap}
+td .combo{width:100%;text-align:left;white-space:normal;display:flex;justify-content:space-between;gap:8px;color:#30445e;border:1px solid #e1e7ef;background:white;border-radius:10px;padding:11px 13px;line-height:1.45}
+tr.mode td{padding:10px 12px}
+.combo b{display:block;color:var(--ink);font-weight:600;font-size:14px}.combo small{font-size:13px}.combo svg{color:var(--ink)}
+.combo.pref{background:var(--tint);border-color:var(--tint)}.combo:hover{border-color:var(--ink)}.combo .flag{font-size:11px;display:inline-block;border:1px solid var(--mid);border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.guidance{display:flex;align-items:baseline;gap:12px;font-size:14px;color:#52647b;margin:16px 0 25px}.guidance b{white-space:nowrap;color:#263d57}
+#lab{min-height:auto;padding:17px 0 0;border-top:1px solid var(--border);scroll-margin-top:0}
+.settings,.settings .group,.presets,.input,.chat-head,.tip,.side-head,.footline,.file-foot,.navdoc,.noteRow,.events{display:flex;align-items:center;gap:9px}
+.settings,.footline,.chat-head,.side-head,.navdoc{justify-content:space-between}
+.settings{flex-wrap:wrap;font-size:13px;margin:12px 0}.settings .group>b{color:#536478;font-weight:550}
+.switch button{gap:6px;line-height:1.55;padding:6px 14px}
+.switch button svg{width:15px;height:15px}.switch [aria-pressed=true]{color:#244f9e}
+#notice{font-size:13px;color:#36577f;line-height:1.55;background:#eff5ff;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:9px;margin:0 0 12px}
+#notice svg{color:var(--blue)}
+#space{border-radius:16px;display:flex;border:1px solid #d8e1ed;overflow:hidden;position:relative;box-shadow:0 3px 14px #17345108;height:clamp(510px,calc(100dvh - 222px),860px);background:#fff}
+#convo{display:flex;flex-direction:column;min-width:0;flex:1}
+#lanes{flex:1;display:flex;min-height:0}
+.lane{flex:1;display:flex;flex-direction:column;min-width:0}
+.lane+.lane{border-left:1px solid var(--border)}
+.chat-head,.side-head{flex:none;border-bottom:1px solid var(--border);font-weight:600;min-height:50px;padding:10px 18px;color:#25364b;font-size:14px}
+.chat-head{background:var(--tint);color:var(--ink)}
+.chat-head span{min-width:0;display:flex;align-items:center;gap:7px}.chat-head small{font-size:12px;color:#5e7086;font-weight:450}
+.chat-head button{font-size:12px;padding:3px 6px;border-radius:6px}
+.chat-head button:hover{background:#ffffffac}
+.scroller{flex:1;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#d3dbe6 transparent;scroll-padding-top:12px}
+.thread,.composer{max-width:815px;margin:0 auto;padding:20px clamp(18px,2.2vw,36px);width:100%}
+.thread{font-size:15px;line-height:1.75;overflow-wrap:anywhere}
+.thread>*+*{margin-top:16px}
+.user{margin-left:auto;max-width:90%;width:fit-content;border-radius:16px 16px 4px 16px;background:#eef1f5;padding:8px 14px;white-space:pre-wrap}
+.speaker{font-weight:600;font-size:13px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.speaker svg{background:#233349;color:white;width:20px;height:20px;border-radius:6px;padding:3px}
+.speaker small{font-size:12px;font-weight:400;color:#75849b}
+.thread .fold{font-size:13px;color:var(--muted);line-height:1.7}.fold summary{cursor:pointer}.fold p{border-left:2px solid var(--border);padding-left:10px;margin-top:5px}
+.deliver{border:1px solid #dce3ec;border-radius:13px;background:white;margin:10px 0 0;max-width:420px;width:100%;overflow:hidden;box-shadow:0 2px 6px #13274305}
+.deliver:hover{border-color:#b4c4df}
+.file-foot{padding:11px 13px;gap:6px}
+.file-foot .mini-file{flex:1;justify-content:flex-start}
+.file-foot .mini-file:hover b{color:#2358ba}
+.icon{padding:6px;color:#687991;border-radius:7px}
+.icon:hover,.subtle:hover{background:#edf1f7;color:#1f324b}
+.peek{display:block;width:100%;padding:12px;background:#eff3f8;border-bottom:1px solid #e1e7f0;position:relative}
+.peek .mini-doc{max-width:290px;margin:auto;box-shadow:0 3px 11px #1a39501c;overflow:hidden;border-radius:6px;}
+.peek:hover{background:#e7eef7}.peek .overlay{display:none}.peek:hover .overlay,.peek:focus-visible .overlay{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;border-radius:24px;background:#142845da;color:white;padding:6px 14px}
+.mini-doc,.paper,.smallpage{container-type:inline-size;white-space:normal;text-align:left}
+.paper{width:100%;max-width:800px;border-radius:8px;overflow:hidden;background:white;box-shadow:0 4px 19px #273a5721}
+.mini-doc,.smallpage{pointer-events:none}
+.sheet{background:#fffcf5;width:100%;aspect-ratio:1.6;display:flex;flex-direction:column;padding:5cqw 6cqw 4cqw;font:2.6cqw/1.46 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#183635;overflow:hidden;box-sizing:border-box}
+.sheet *{margin:0;box-sizing:border-box}
+.sheet .rhead,.sheet .rbase{display:flex;justify-content:space-between;align-items:center;font-size:2.1cqw;font-weight:650;letter-spacing:.1cqw}
+.sheet .rhead i{display:inline-block;background:#ec794f;width:2cqw;height:2cqw;border-radius:50%;margin-right:1.1cqw}
+.sheet .rhead{padding-bottom:2cqw;border-bottom:.19cqw solid #bbccc3}
+.sheet h4{letter-spacing:-.28cqw;font-size:6.2cqw;line-height:1.3;font-weight:690}
+.rcontent{display:flex;align-items:center;justify-content:space-between;gap:3cqw;flex:1}
+.rcontent .rsub{font-size:2.75cqw;line-height:1.6;margin-top:2.3cqw;max-width:48cqw;color:#436358}
+.sheet .donut{width:31cqw;aspect-ratio:1;border-radius:50%;background:conic-gradient(#15675f 0deg 225deg,#f6c998 225deg 360deg);display:grid;place-items:center;transform:rotate(28deg)}
+.sheet .donut b{font-size:6.2cqw;width:22cqw;aspect-ratio:1;background:#fffcf5;border-radius:50%;display:grid;place-items:center;transform:rotate(-28deg)}
+.rbase{color:#55756c}.rbase strong{font-weight:600;color:#a74932}
+.sheet .inside{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw}
+.sheet .inside h4{font-size:5cqw}
+.sheet .rline{display:flex;align-items:center;gap:2.5cqw;font-size:2.7cqw}
+.rline span{width:23cqw}.rline em{background:#18766b;height:3.5cqw;border-radius:.6cqw}
+.sheet .quote{padding:2cqw 3cqw;background:#f6ead4;font-size:2.5cqw}
+.sheet .grouping{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.grouping div{background:#e0f0e9;padding:3cqw;border-radius:1cqw}.grouping div+div{background:#f8e1c7}.grouping b{display:block;font-size:3cqw;margin-bottom:1.3cqw}
+
+.batch{margin-top:9px}.batch details{max-width:420px;padding:8px 4px;font-size:13px;color:var(--muted)}
+.batch summary{cursor:pointer}
+.chat-result{color:#1b735e;font-size:13px;display:flex;align-items:center;gap:6px;margin-top:7px}
+.reviewbox{margin-top:10px;padding:11px 13px;background:#f4f7fc;font-size:13px;border-radius:12px;max-width:420px}.reviewbox .row{margin-top:8px}
+.composer{padding-top:10px;padding-bottom:15px}
+.presets{flex-wrap:wrap;margin-bottom:9px;gap:6px;font-size:12px}
+.presets span{color:#66788e;margin-right:3px}
+.presets button,.subtle{background:#f4f6f9;font-size:12px;border-radius:8px;color:#465971;padding:5px 8px;gap:4px}
+.presets button:hover{color:#1e51a7;background:#eaf1ff}.presets button svg{width:14px;height:14px}
+.input{padding:10px 12px 10px 16px;border:1px solid #d4dde9;border-radius:16px;box-shadow:0 2px 9px #21314d0a}
+.input:focus-within{border-color:#7891ba}.input textarea{font:inherit;font-size:14px;line-height:24px;flex:1;border:none;resize:none;outline:none;color:#21334a;min-width:0}.input textarea::placeholder{color:#8491a5}
+#send{width:31px;height:31px;border-radius:50%;background:#223349;color:white}
+#send:disabled{opacity:.35}
+#side{display:flex;flex-direction:column;border-left:1px solid var(--border);width:47%;max-width:800px;min-width:0;background:#f0f3f8}
+.side-head{background:white;gap:6px;padding:9px 13px}.side-head b{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px}
+.side-head svg{color:#3461b8}
+.viewer{flex:1;min-height:0;padding:18px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px;justify-content:safe center}
+.navdoc{border-top:1px solid var(--border);background:white;font-size:13px;color:#4e627d;padding:8px 15px;gap:6px}.navdoc button{padding:5px 8px}.navdoc .row{gap:4px}.navdoc .row button{border-radius:6px;width:27px;height:27px}.navdoc [aria-pressed=true]{background:#273c58;color:white}
+.supplement{background:white;width:100%;padding:18px;border-radius:10px;box-shadow:0 2px 9px #1c344c0a}.supplement h3{font-size:16px;margin-bottom:12px}.datarow{display:grid;grid-template-columns:18% 24% auto;font-size:13px;padding:8px 0;border-top:1px solid var(--border)}.datarow:first-of-type{color:#546880}.datarow span{padding:0 4px}
+.footline{font-size:13px;color:#63738a;margin:10px 0 0}.footline span+span{white-space:nowrap}
+.multi .chat-head{padding:9px 12px}.multi .chat-head small{display:none}.multi .thread{font-size:14px;padding:12px 14px}.multi .thread>*+*{margin-top:11px}.multi .identity b{font-size:13px}.multi .file-foot{padding:9px;gap:2px}.multi .filemark{display:none}.multi .peek{padding:9px}.multi .mini-doc{max-width:245px}.multi .reviewbox .row{flex-wrap:wrap}.multi .composer{max-width:100%}
+.multi #side{width:32%}.multi .viewer{padding:10px}
+.guard{margin:38px 0 26px}
+#exceptions{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:15px}
+.event{display:grid;grid-template-columns:23% 1fr auto;gap:17px;align-items:center;padding:14px 18px;font-size:14px}.event+.event{border-top:1px solid var(--border)}
+.event p{color:#4f6075}.event b{font-weight:600}
+.footline button,.event button{color:#3059a5}
+footer{gap:18px}
+@media(max-width:1160px){.cards{gap:10px}.settings .switch button{padding:5px 9px}.thread,.composer{padding-inline:16px}article{padding:12px}.showcase{padding:11px}.mini-file{gap:7px}.multi.has-side .chat-head button{font-size:0;gap:0}.multi .file-foot .icon{padding:4px}.multi .thread{padding:12px}.multi .chat-head{font-size:13px}.multi .user{padding:7px 10px}.multi .navdoc button span{display:none}.multi .side-head{padding:7px}.multi .side-head b{font-size:13px}.footline{font-size:12px}}
+@media(max-width:1000px){.settings [data-do="form:3"]{display:none}.cards .sample>span{display:block}.cards .sample button{width:auto}.settings .group>b{font-size:12px}.cards .showcase svg{width:15px}.identity b{font-size:13px}.smallpage{width:28%}.cards .sample{font-size:11px}.cards .sample button{font-size:12px}.settings .group{gap:5px}.settings .switch button{padding:5px 8px}.filemark{width:32px;height:38px}.thread{font-size:14px}.presets span{display:none}.labtitle .lead{font-size:13px}.showcase{font-size:13px}.cards .sample>span{line-height:1.3}}
+@media(max-width:870px){.settings .switch svg{display:none}.settings .switch button{font-size:12px}.settings{gap:6px}.side-head b{font-size:13px}.viewer{padding:12px}.event{font-size:13px}.combo .flag{display:none}.chat-head small{display:none}.tools{display:none}}
+@media(max-width:760px){main{padding:16px 13px 0}h1{font-size:22px}.title{flex-wrap:wrap;gap:6px}.heading .lead{font-size:13px}.cards{display:grid;grid-template-columns:1fr;gap:9px}.cards article{display:grid;grid-template-columns:1fr 1.45fr;gap:6px 8px;padding:12px}.cards h3{font-size:15px}.cards h3 small{display:block;line-height:1.3}.cards .sample{grid-column:1;display:block}.cards .sample button{padding:3px 0}.cards .showcase{grid-column:2;grid-row:1/3;height:80px;margin:0;padding:8px;font-size:12px}.cards .showcase .identity b{font-size:12px}.cards .showcase .filemark{width:25px}.cards .showcase .mini-file>svg{display:none}.cards .showcase .identity small{font-size:10px}.cards .sample>span{display:none}.cards .sample button svg{display:inline}.cards .smallpage{width:36%}.guidance{font-size:13px;display:block}.event{display:grid;grid-template-columns:auto 1fr;gap:6px;padding:12px}.event p{grid-column:1/-1}.event button{grid-column:2;grid-row:1;justify-self:end}.guide{font-size:13px}.guard{margin:28px 0 16px}.settings{gap:5px;margin:8px 0}.settings .group{width:100%;gap:9px}.settings .group>b{width:62px;flex:none}.settings .switch button{padding:5px 4px;font-size:12px}.settings .switch{padding:3px}.settings .switch svg{display:none}#lab{padding-top:8px}#lab h2{font-size:17px}#lab>.spread{gap:5px}#lab .mini{padding:5px 8px;font-size:12px}#lab .link{font-size:12px}#notice{font-size:12px;padding:7px 9px;margin-bottom:7px}
+#space{height:clamp(440px,calc(100dvh - 231px),770px)}.footline{display:block}.footline span+span{display:none}.presets{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.presets button{padding:6px 9px}.chat-head{min-height:43px;padding:6px 12px}.thread{padding:13px}.thread>*+*{margin-top:10px}.composer{padding:7px 11px 11px}.input{padding:8px 9px}.user{padding:7px 11px}
+#side{position:absolute;inset:0;width:100%;z-index:3;border:none}.viewer{padding:12px}.side-head{padding:8px 12px}.navdoc{padding-inline:9px}.side-head .icon{padding:6px}.guard .lead{font-size:13px}.file-foot .identity b{font-size:13px}.mini-file .identity small{font-size:11px}
+}
+@media(max-height:730px) and (min-width:761px){#space{height:clamp(425px,calc(100dvh - 201px),550px)}.thread{padding-block:10px}.thread>*+*{margin-top:10px}.composer{padding-block:7px}.chat-head,.side-head{min-height:42px;padding-block:6px}.presets{margin-bottom:5px}.settings{margin-block:7px}#lab{padding-top:10px}}
+@media(prefers-reduced-motion:no-preference){#side:not([hidden]){animation:show .19s ease-out}@keyframes show{from{opacity:.4;transform:translateX(10px)}to{opacity:1;transform:none}}}
+#r-nav{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#r-nav .btn{font-size:13px}
+.roles{padding:21px 0 0;border-top:1px solid var(--border);margin:0 0 25px;scroll-margin-top:0}
+.r-title .link,.r-foot .link{color:#2c5aaf;font-size:13px;font-weight:550}
+.roles .lead{font-size:15px;margin-top:6px}
+.role-table{margin-top:16px}
+.role-table td,.role-table tbody th{padding-block:13px}
+.role-table .r-try{font-weight:580;color:var(--ink);background:var(--tint);padding:6px 12px;border-radius:8px;font-size:14px}
+.role-table .r-try:hover{box-shadow:inset 0 0 0 1px var(--mid)}
+.r-notes{margin-top:17px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px;color:#506077}
+.r-notes>div{border-radius:10px;background:#f5f7fa;padding:13px 17px}
+.r-notes b{display:block;color:#23354e;margin-bottom:5px}
+.r-instructions,.r-options,.r-foot{display:flex;align-items:center;gap:9px;color:#53657d;font-size:13px}
+.r-instructions{margin-top:6px;display:block;font-size:14px}
+.r-instructions strong{font-weight:600;color:#254e95}
+#r-tasks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:14px 0}
+#r-tasks button{font-size:14px;gap:9px;border-radius:9px;border:1px solid #dce3ed;color:#41526b;font-weight:550;padding:9px 5px;line-height:1.5}
+#r-tasks button span{display:inline-grid;place-items:center;line-height:20px;min-width:20px;color:#5f7087;font-weight:550;background:#edf1f6;border-radius:6px;font-size:11px}
+#r-tasks button:hover{border-color:#7397df}
+#r-tasks [aria-pressed=true]{background:#edf4ff;color:#2853ad;border-color:#aac2ef}
+#r-tasks [aria-pressed=true] span{background:#3564c5;color:white}
+.r-options{margin-bottom:11px}.r-options>span{font-weight:600}.r-options small{margin-left:auto;font-size:12px}
+#r-reason{display:flex;align-items:center;gap:9px;font-size:13px;color:#2d528e;background:#edf4ff;border-radius:9px;padding:9px 13px;margin-bottom:12px}
+#r-work{display:grid;grid-template-columns:minmax(240px,25%) minmax(0,1fr) minmax(0,35%);border:1px solid #d6e0eb;border-radius:15px;overflow:hidden;position:relative;box-shadow:0 3px 15px #1d365608;height:clamp(475px,calc(100dvh - 310px),720px);background:white}
+#r-work.no-preview{grid-template-columns:minmax(240px,29%) minmax(0,1fr)}
+#r-work>*{min-width:0;min-height:0;display:flex;flex-direction:column}
+#r-work .r-band{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);padding:11px 16px;font-size:14px;color:#293b54;font-weight:600;min-height:48px;background:#f8fafc;flex-shrink:0}
+.r-band small{color:#718095;font-size:12px;font-weight:450}
+.r-analysis{background:#f9fbfd;border-right:1px solid var(--border)}
+#r-work .r-scroll{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#c8d1e0 transparent;overscroll-behavior:auto}
+.r-files{padding:14px}
+.r-file{padding:13px 12px;border-radius:11px;border:1px solid #dfe5ed;background:white;color:#475973;font-size:13px;line-height:1.6}
+.r-file+.r-file{margin-top:11px}
+.r-file.is-focus{background:var(--tint);border-color:var(--mid)}
+.r-file b{display:block;font-size:14px;overflow-wrap:anywhere;color:#25364a;margin-bottom:5px;font-weight:600}
+.r-file .r-badge{display:inline-block;color:var(--ink);font-size:12px;background:var(--tint);border-radius:5px;padding:2px 7px;font-weight:600}
+.r-file.is-focus .r-badge{background:white}
+.r-file p{margin-top:7px}
+.r-file .r-detail{border-top:1px solid var(--mid);padding-top:6px;color:var(--ink);font-size:12px;font-weight:550}
+.r-neutral{--tint:#edf1f6;--mid:#d3ddea;--ink:#4f6178}
+.r-attention{--tint:#fff6e5;--mid:#efd8a8;--ink:#89581a}
+#r-chat .r-band{background:white}
+.r-body{max-width:700px;margin:0 auto;padding:14px 18px 17px;overflow-wrap:anywhere;font-size:14px;line-height:1.65;width:100%}
+.r-body .user{max-width:96%;padding:9px 13px;margin:0 0 13px auto}
+.r-body .speaker{margin:0 0 7px}
+.r-body .speaker small{font-weight:450}
+.r-body .fold{font-size:13px;color:#65758b;margin-top:10px}.r-body .fold summary{cursor:pointer}.r-body .fold p{margin-top:5px}
+.r-body .deliver{max-width:390px;margin-top:9px}
+.r-body .file-foot{padding:9px 11px}
+.r-body .identity b{font-size:13px}
+.r-body .mini-doc{max-width:195px}.r-body .peek{padding:8px}
+.r-body .inline{font-size:13px}
+.r-body .r-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.r-body .r-actions .btn{white-space:normal}
+.r-body .r-pass{display:flex;align-items:center;gap:6px;margin:9px 0;color:#106f64;font-size:13px}
+.r-prompts{padding:10px 13px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff}
+.r-prompts small{font-size:12px;color:#64758c;margin-right:3px}
+.r-prompts button{font-size:12px;border-radius:7px;background:#f1f4f9;padding:5px 8px;line-height:1.6;color:#3d5575}
+.r-prompts button:hover{color:#2155ba;background:#e5efff}
+#r-preview{border-left:1px solid var(--border);background:#f1f4f8}
+#r-preview .side-head{padding-block:8px;min-height:48px}
+#r-preview .side-head b{font-size:13px}
+#r-preview .viewer{padding:13px}
+#r-preview .navdoc{font-size:12px;padding:8px 11px}
+#r-preview .supplement{padding:14px 12px}
+#r-preview .datarow{font-size:12px;line-height:1.55;padding-block:7px;grid-template-columns:15% 24% auto}
+#r-preview .supplement h3{font-size:14px}
+.r-foot{margin:10px 0 0;justify-content:space-between}
+#r-work .r-mobile-back{display:none}
+#r-work .r-band .link{font-size:12px;font-weight:500}
+.r-body .r-hint{color:#5c6c82;margin-top:8px;font-size:12px}
+@media(max-width:1110px){#r-tasks button{font-size:13px;gap:5px}#r-tasks{gap:6px}.r-files{padding:10px}.r-file{padding:10px}.r-body{padding:12px}.r-body .identity b{font-size:12px}#r-preview .viewer{padding:8px}.r-notes>div{padding:11px}.r-notes{font-size:13px}#r-work .r-band{padding-inline:11px}#r-work{grid-template-columns:23% minmax(0,1fr) minmax(0,35%)}.r-file b{font-size:13px}.r-instructions{font-size:13px}#r-nav .btn{padding:8px 12px}}
+@media(max-width:1010px){#r-tasks{grid-template-columns:repeat(3,minmax(0,1fr))}#r-tasks button{padding-block:7px}.r-options small{display:none}.r-options{gap:8px}#r-work,#r-work.no-preview{height:auto;display:grid;grid-template-columns:1fr 1fr}#r-work .r-analysis{grid-column:1/-1;border:0;border-bottom:1px solid var(--border)}#r-work .r-analysis .r-band{display:none}#r-work .r-files{display:flex;gap:8px}.r-file{flex:1}.r-file+.r-file{margin-top:0}.r-file p{margin-top:4px}#r-chat,#r-preview{height:460px}#r-work.no-preview #r-chat{grid-column:1/-1}#r-work .r-prompts{justify-content:center}.heading{flex-wrap:wrap}#r-nav{justify-content:flex-start}}
+@media(max-width:760px){.roles .lead{font-size:13px}.role-table tr td{padding:10px 14px}.r-notes{grid-template-columns:1fr;gap:8px}.r-notes b{margin-bottom:3px}.r-title h2{font-size:17px}.r-title .link{font-size:12px}.r-options{flex-wrap:wrap}.r-options>span{font-size:12px}.r-options .switch{flex:1;min-width:260px}.r-options button{font-size:12px;padding-inline:5px}#r-work,#r-work.no-preview{display:flex;flex-direction:column}#r-work .r-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.r-file.is-focus{grid-column:1/-1}.r-file.is-focus b{display:inline;margin-right:8px}.r-file:not(.is-focus) p{display:none}.r-file{padding:7px 9px;line-height:1.5}.r-file b{font-size:12px;margin-bottom:2px}.r-file p{font-size:12px}.r-file .r-detail{padding-top:4px}#r-work #r-chat,#r-work #r-preview{height:auto}#r-chat .r-scroll{max-height:465px}#r-work .r-mobile-back{display:inline-flex}#r-preview{border-top:1px solid var(--border);border-left:0}#r-preview .viewer{flex:auto;min-height:190px;max-height:430px;padding:11px}#r-work .r-band{min-height:41px}.r-foot{flex-wrap:wrap}.r-title .row{gap:7px}.r-title .mini{font-size:12px;padding-inline:7px}#r-tasks{margin:10px 0}#r-tasks button{font-size:12px;gap:4px;padding-inline:3px}#r-tasks button span{display:none}.roles{padding-top:14px;margin-bottom:17px}#r-reason{font-size:12px;padding:7px 10px;margin-bottom:8px}.r-role-label{display:none}.r-body{font-size:13px}.r-foot{font-size:12px}#r-nav .btn{font-size:12px}#r-nav{gap:6px}#r-work .r-prompts{justify-content:flex-start}}
+.r-body .r-hint{margin-top:7px}
+#r-chat.has-two .peek .mini-doc{max-width:142px}
+#r-chat.has-two .peek{padding:5px}
+#r-chat.has-two .file-foot{padding:6px 10px}
+#r-chat.has-two .deliver{margin-top:6px}
+#r-chat.has-two .user{margin-bottom:9px}
+#r-chat.has-two .r-body{padding-top:12px;padding-bottom:8px}
+#r-chat.has-two .speaker{margin-bottom:4px}
+@media(min-width:1011px) and (max-height:830px){
+#r-work{height:clamp(485px,calc(100dvh - 294px),544px)}
+#role-demo{padding-top:12px}
+#r-tasks{margin:11px 0}
+.r-file{padding:10px}
+.r-file+.r-file{margin-top:8px}
+.r-file p{margin-top:5px}
+.r-files{padding:11px}
+#r-work .r-band{min-height:43px;padding-block:8px}
+#r-preview .side-head{min-height:43px;padding-block:6px}
+}
+@media(min-width:1011px) and (max-width:1179px){
+#r-chat.has-two .r-body{font-size:13px}
+#r-chat.has-two .peek .mini-doc{max-width:115px}
+#r-chat.has-two .filemark{width:27px;height:31px}
+.r-prompts small{display:none}
+}
+@media(max-width:760px){#rules .role-table td:before{color:var(--ink)}#r-work .r-file.is-focus p{line-height:1.55}}
+</style></head>
+<body><main>
+<header class="spread heading"><div><div class="title"><h1>会话附件与右侧预览交互对照表</h1><span class="tag">待确认稿</span></div>
+<p class="lead">用同一份访谈材料，对照 3 种附件样式、2 种预览方式，体验 AI 如何判断文件角色。</p></div><div id="r-nav"><button class="btn" data-r="jump:rules">文件角色规则</button><button data-do="demo" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>附件 Demo</button><button class="btn primary" data-r="jump:role-demo">体验角色判断 ↓</button></div></header>
+<div class="cards" id="cards"></div>
+<table aria-label="会话附件与预览方式对照"><colgroup><col><col><col><col></colgroup><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+<div class="guidance"><b>选择原则</b><p>用附件样式表达文件在这轮对话里的作用。要不要自动打开，取决于用户下一步是否需要看内容，以及会不会打断当前操作。</p></div>
+<section id="rules" class="roles">
+<div class="spread r-title"><h2>AI 如何判断文件角色？</h2><button class="link" data-r="jump:role-demo">体验角色变化 ↓</button></div>
+<p class="lead">先看用户要拿到什么，再看当前哪一步需要确认。一个文件的角色可以随任务推进而变化。</p>
+<table aria-label="主成果、辅助成果和中间文档的判定规则" class="role-table">
+<colgroup><col><col><col><col></colgroup>
+<thead><tr><th>判断维度</th><th class="hy"><i></i>主成果</th><th class="b"><i></i>辅助成果</th><th class="a"><i></i>中间文档</th></tr></thead>
+<tbody>
+<tr><th scope="row">判定条件</th><td class="hy" data-name="主成果">用户把它列为独立交付目标，或要求先验收这份文件才能继续。</td><td class="b" data-name="辅助成果">跟随主成果交付，方便用户查证、解释或复用，无需独立验收。</td><td class="a" data-name="中间文档">只用于计算、合并或排版，没有独立交付要求，也不需要用户确认。</td></tr>
+<tr><th scope="row">同一份明细</th><td class="hy" data-name="主成果">“先给我核对明细，确认后再做简报。”<small>明细是当前阶段的主成果。</small></td><td class="b" data-name="辅助成果">“简报后附一份明细，供我备查。”<small>简报是主成果，明细跟随交付。</small></td><td class="a" data-name="中间文档">“只给我一份简报。”<small>明细用于汇总访谈，保留在执行记录。</small></td></tr>
+<tr><th scope="row">会话区展示</th><td class="hy" data-name="主成果">可视化内容用缩略卡片，表格也可用轻量卡片。明确标记待验收项。</td><td class="b" data-name="辅助成果">默认用轻量卡片。附件较多时放进配套文件列表，按需展开。</td><td class="a" data-name="中间文档">执行记录默认收起。展开后可点文件链接，不占用正式交付区。</td></tr>
+<tr><th scope="row">右侧预览</th><td class="hy" data-name="主成果">优先展示当前要验收的文件。多份主成果只选一份，保留用户指定的顺序。</td><td class="b" data-name="辅助成果">默认手动打开。用户要求查看时直接打开，文件角色保持不变。</td><td class="a" data-name="中间文档">默认不打开。用户要求把它附在交付里时，再重新判定角色。</td></tr>
+<tr><th scope="row">交互体验</th><td class="hy" data-name="主成果"><button class="r-try" data-r="example:2">先验收明细 →</button></td><td class="b" data-name="辅助成果"><button class="r-try" data-r="example:1">附明细备查 →</button></td><td class="a" data-name="中间文档"><button class="r-try" data-r="example:0">只交付简报 →</button></td></tr>
+</tbody></table>
+<div class="r-notes">
+<div><b>01　先看明确要求</b>“只要”、“一并交付”、“先让我确认”优先于文件名、目录、生成顺序和格式。</div>
+<div><b>02　区分文件角色与预览</b>可同时有多个主成果。用户已关预览或正在读其他文件时，保留当前画面。</div>
+<div><b>03　不确定时保守处理</b>需求不清时先给轻量入口，询问用途，暂不自动打开。纯缓存和临时文件默认隐藏。</div>
+</div>
+</section>
+<section class="roles" id="role-demo" aria-label="文件角色判断演示">
+<div class="spread r-title"><h2>文件角色判断 Demo</h2><div class="row"><button class="link" data-r="jump:rules">查看规则 ↑</button><button class="btn mini" data-r="reset">重新体验</button></div></div>
+<div class="r-instructions">用同一份 <strong>访谈分析明细.csv</strong> 测试不同要求。先选任务，再切换预览前的状态，观察角色与打开行为。</div>
+<div id="r-tasks" aria-label="切换用户要求"></div>
+<div class="r-options"><span>交付前的状态</span><div class="switch" id="r-states"></div><small>预设情景 · 本地规则模拟</small></div>
+<div id="r-reason" role="status" aria-live="polite"></div>
+<div id="r-work">
+<aside class="r-analysis" aria-label="本轮文件分类"></aside>
+<div id="r-chat"></div><div id="r-preview" aria-label="文件内容预览" hidden></div>
+</div>
+<div class="r-foot"><span>“打开”只改变预览。“确认明细”才会继续生成简报。所有文件均为本地示例。</span><button class="link" data-r="jump:lab">体验六种附件组合 ↓</button></div>
+</section>
+
+<section id="lab" aria-label="附件交互演示">
+<div class="spread"><h2>会话交互 Demo</h2><div class="row"><button class="link" data-do="back">回到对照表 ↑</button><button class="btn mini" data-do="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重演当前组合</button></div></div>
+<div class="settings"><div class="group"><b>附件样式</b><div class="switch" id="forms"></div></div><div class="group"><b>主文件预览</b><div class="switch" id="modes"></div></div></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="space">
+<div id="convo"><div id="lanes"></div><div class="composer">
+<div class="presets"><span>继续对话</span><button data-do="rev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1ZM14 6l4 4"/></svg>生成新版</button><button data-do="aux"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>补充明细</button><button data-do="batch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>批量交付</button><button data-do="open:src"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>看原始资料</button><button data-do="audit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>请求验收</button></div>
+<div class="input"><textarea rows="1" id="ask" maxlength="160" aria-label="模拟发送消息" placeholder="试着输入「修改简报」或「打开明细」…"></textarea><button id="send" aria-label="发送模拟消息" data-do="send"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div></div>
+</div>
+<div id="side" hidden></div>
+</div>
+<div class="footline"><span id="hint"></span><span>本地模拟 · 文件可下载</span></div>
+</section>
+<section class="guard"><h2>什么时候保留当前画面？</h2><p class="lead">默认只优先预览主成果，用户明确要求查看的文件可直接打开。以下操作可以改变默认行为，点击右侧按钮体验。</p><div id="exceptions"></div></section>
+<footer><span>交互设计建议 · 数据与对话均为示例。仅在本页模拟生成和验收，不会上传或对外发布。</span><button class="link" data-do="back">回到顶部 ↑</button></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const icons={
+play:'M6 4v16l13-8z',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',up:'M4 4h16M6 14l6-6 6 6m-6-6v13',down:'M5 10l7 7 7-7M12 17V3M4 21h16',
+check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',minus:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12h8',
+target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',stack:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',edit:'M4 16 17 3l4 4L8 20l-5 1ZM14 6l4 4',next:'M4 12h16m-6-6 6 6-6 6',prev:'M20 12H4m6-6-6 6 6 6',
+file:'M5 3h9l5 5v13H5ZM14 3v6h5M8 13h8M8 17h6',table:'M3 4h18v16H3ZM3 9h18M3 14h18M10 9v11',x:'M6 6l12 12M18 6 6 18',send:'M12 20V4m-7 7 7-7 7 7',star:'M12 2c1.5 7 3 8.5 10 10-7 1.5-8.5 3-10 10C10.5 15 9 13.5 2 12 9 10.5 10.5 9 12 2Z',
+eye:'M2 12Q12-4 22 12 12 28 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',add:'M4 12h16M12 4v16',
+link:'M9 14l6-6M6 10l-2 2a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-2 2',card:'M3 5h18v14H3ZM7 9h5m-5 5h10',pic:'M3 4h18v16H3ZM3 17l6-6 5 5 3-3 4 4M14 8h1',three:'M2 4h20v16H2ZM9 4v16m6-16v16',side:'M3 4h18v16H3ZM13 4v16M6 8h4M6 12h2',hand:'m4 3 6 17 3-7 7-3zM14 14l6 6',info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7v.4'};
+const I=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`;
+const safe=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const btn=(act,text,icon,cl='btn mini',attrs='')=>`<button class="${cl}" data-do="${act}" ${attrs}>${icon?I(icon):''}${text}</button>`;
+const ico=(act,label,k)=>btn(act,'',k,'icon',`title="${label}" aria-label="${label}"`);
+const names=['蓝色文字链接','轻量附件卡片','缩略预览卡片'],types=['a','b','hy'],forms=['文字链接','轻量卡片','缩略卡片','三栏对比'];
+const mq=matchMedia('(max-width:1000px)'),mobile=matchMedia('(max-width:760px)');
+let form=2,auto=true,opened='',page=0,closed=false,version=1,turns=[],hint='',selection='',origin=null;
+const reportCSS=".sheet{background:#fffcf5;width:100%;aspect-ratio:1.6;display:flex;flex-direction:column;padding:5cqw 6cqw 4cqw;font:2.6cqw/1.46 -apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;color:#183635;overflow:hidden;box-sizing:border-box}\n.sheet *{margin:0;box-sizing:border-box}\n.sheet .rhead,.sheet .rbase{display:flex;justify-content:space-between;align-items:center;font-size:2.1cqw;font-weight:650;letter-spacing:.1cqw}\n.sheet .rhead i{display:inline-block;background:#ec794f;width:2cqw;height:2cqw;border-radius:50%;margin-right:1.1cqw}\n.sheet .rhead{padding-bottom:2cqw;border-bottom:.19cqw solid #bbccc3}\n.sheet h4{letter-spacing:-.28cqw;font-size:6.2cqw;line-height:1.3;font-weight:690}\n.rcontent{display:flex;align-items:center;justify-content:space-between;gap:3cqw;flex:1}\n.rcontent .rsub{font-size:2.75cqw;line-height:1.6;margin-top:2.3cqw;max-width:48cqw;color:#436358}\n.sheet .donut{width:31cqw;aspect-ratio:1;border-radius:50%;background:conic-gradient(#15675f 0deg 225deg,#f6c998 225deg 360deg);display:grid;place-items:center;transform:rotate(28deg)}\n.sheet .donut b{font-size:6.2cqw;width:22cqw;aspect-ratio:1;background:#fffcf5;border-radius:50%;display:grid;place-items:center;transform:rotate(-28deg)}\n.rbase{color:#55756c}.rbase strong{font-weight:600;color:#a74932}\n.sheet .inside{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw}\n.sheet .inside h4{font-size:5cqw}\n.sheet .rline{display:flex;align-items:center;gap:2.5cqw;font-size:2.7cqw}\n.rline span{width:23cqw}.rline em{background:#18766b;height:3.5cqw;border-radius:.6cqw}\n.sheet .quote{padding:2cqw 3cqw;background:#f6ead4;font-size:2.5cqw}\n.sheet .grouping{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.grouping div{background:#e0f0e9;padding:3cqw;border-radius:1cqw}.grouping div+div{background:#f8e1c7}.grouping b{display:block;font-size:3cqw;margin-bottom:1.3cqw}\n";
+const original=[['01','编辑','希望记住之前的导出格式'],['02','导出','返回修改后，所有选项都会重置'],['03','导出','步骤太多，最后选择截图'],['04','预览','不清楚导出文件会保存在何处'],['05','导出','每次都需要重新选择范围'],['06','导出','不确定如何设置导出权限'],['07','导出','反复确认同一组设置'],['08','导出','导出前需要填写的项目太多']];
+const detail=original.map(([n,_,t])=>[n,['02','03','05','07','08'].includes(n)?'步骤繁琐':n==='04'?'路径不清':n==='06'?'权限不明':'格式偏好',t]);
+const data=id=>id==='src'?{title:'原始访谈记录.csv',rows:original,head:['编号','环节','访谈摘要']}:{title:'访谈分析明细.csv',rows:detail,head:['编号','主题','反馈摘录']};
+const isDoc=id=>/^v\d+$/.test(id);
+const label=id=>isDoc(id)?'导出体验调研简报.html':data(id).title;
+const meta=id=>isDoc(id)?`HTML · 3 页 · 第 ${id.slice(1)} 版`:'CSV · 8 条记录';
+const current=()=>'v'+version;
+function doc(id,p=0){
+let revision=id!=='v1',v=id.slice(1),body=[
+`<div class="rcontent"><div><h4>导出体验<br>调研简报</h4><p class="rsub">${revision?'优先简化导出步骤，保留上次设置。':'5 位受访者提到，导出步骤太多。'}</p></div><div class="donut"><b>5 / 8</b></div></div>`,
+`<div class="inside"><h4>用户为什么放弃导出？</h4>${['步骤繁琐','路径和权限','格式偏好'].map((t,i)=>`<div class="rline"><span>${t}</span><em style="width:${[45,18,9][i]}cqw"></em>${[5,2,1][i]} 人</div>`).join('')}<p class="quote">“内容都选好了，导出时还要再选一次。”　受访者 03</p></div>`,
+`<div class="inside"><h4>${revision?'先减少重复选择，再明确保存位置':'两项改进建议'}</h4><div class="grouping"><div><b>沿用已有设置</b>保留选中的内容和上次使用的格式，减少重复操作。</div><div><b>明确保存位置</b>导出前显示目标文件夹和权限，完成后提供定位入口。</div></div>${revision?'<p>验证指标　导出完成率、每次导出的操作次数。</p>':''}</div>`][p];
+return `<div class="sheet"><div class="rhead"><span><i></i>产品研究　/　用户访谈</span><span>第 ${v} 版</span></div>${body}<div class="rbase"><span>8 份访谈　·　示例资料</span><strong>0${p+1} / 03</strong></div></div>`
+}
+const identity=id=>`<span class="identity"><b>${label(id)}</b><small>${meta(id)}</small></span>`;
+const mark=id=>`<span class="filemark ${isDoc(id)?'':'csv'}">${I(isDoc(id)?'file':'table')}</span>`;
+const combo=(i,m,h,t,rec=false)=>`<button class="combo ${rec?'pref':''}" data-do="try:${i}:${m}" aria-label="${names[i]}，${m?'自动':'手动'}打开，${h}"><span><b>${h}${rec?'<span class="flag">推荐</span>':''}</b><small>${t}</small></span>${I('play')}</button>`;
+function intro(){
+$('#cards').innerHTML=types.map((t,i)=>`<article class="${t}"><h3><small>0${i+1}</small>${names[i]}</h3>
+<button class="showcase" data-do="try:${i}:${+(i===2)}" aria-label="体验${names[i]}">${i===0?`<span>具体结论见 <span class="inline">${I('link')}导出体验调研简报.html</span>，重点看第 2 页。</span>`:`<div class="mini-file">${i===1?mark('v1'):`<div class="smallpage">${doc('v1')}</div>`}${identity('v1')}${I('down')}</div>`}</button>
+<div class="sample"><span>${['正文引用 · 默认手动','文件交付 · 默认手动','成果验收 · 优先自动'][i]}</span>${btn('try:'+i+':'+(i===2?1:0),'体验推荐组合','play','')}</div></article>`).join('');
+$('#columns').innerHTML='<th>比较维度</th>'+names.map((s,i)=>`<th class="${types[i]}" scope="col"><i></i>${s}</th>`).join('');
+let rows=[
+['适用场景','target','引用历史文件、参考资料、代码位置，或再次提到已交付的文件。','交付数据明细、格式转换结果、压缩包，或集中管理多个文件。','展示需要看版式或效果的主成果，如 PPT、设计稿、报告和网页原型。'],
+['优点','check','直接嵌入正文，占用空间小，读者知道文件与哪句话有关。','文件名、类型和下载入口集中展示，多份文件也容易区分。','不用打开文件就能辨认内容和版本，方便快速判断是否符合预期。'],
+['缺点','minus','容易被正文淹没，看不出文件信息，也缺少直接下载入口。','只能从文件名和元数据判断内容，核对版式仍要打开。','占用对话空间，生成预览也需要时间。敏感信息可能暴露在缩略图里。'],
+['手动打开','hand',combo(0,0,'引用已有文件','点击蓝色文件名才打开预览。',true),combo(1,0,'交付辅助附件','点击卡片预览，下载不打断阅读。',true),combo(2,0,'浏览多个候选稿','先看缩略图，选中一份再放大。')],
+['自动打开','side',combo(0,1,'按要求打开引用','用户明确说“打开这份简报”时使用。'),combo(1,1,'核对主文件','当核心任务是检查数据表时，直接展示内容。'),combo(2,1,'验收可视化成果','第一次生成主稿，直接检查版式与内容。',true)]
+];
+$('#rows').innerHTML=rows.map(([n,k,...cols],i)=>`<tr class="${i>=3?'mode':''}"><th scope="row">${I(k)}${n}</th>${cols.map((c,j)=>`<td class="${types[j]}" data-name="${names[j]}">${c}</td>`).join('')}</tr>`).join('');
+$('#exceptions').innerHTML=[
+['用户主动关闭预览','同一任务后续更新只提示版本变化。需要时点击附件重新打开。','关闭后更新','dismiss'],
+['用户正在看其他文件','保留原始访谈记录，更新后的简报留在会话里，避免突然切换。','查看时更新','keep'],
+['用户正在看同一份简报','更新正在看的文件，保留当前页码。旧版本仍可从历史消息打开。','第 2 页更新','same'],
+['一次生成多份文件','优先打开主成果，明细和原始记录收进文件列表，按需查看。','模拟批量交付','many'],
+['等待用户验收','需要验收时给出明确操作。查看文件和确认通过是两个独立动作。','模拟验收','review']
+].map(([h,t,b,k])=>`<div class="event"><b>${h}</b><p>${t}</p>${btn('case:'+k,b,'play')}</div>`).join('')
+}
+
+
+function attachment(id,kind){
+let file=label(id),open='open:'+id;
+if(kind===0)return btn(open,file+(isDoc(id)&&version>1?'（第 '+id.slice(1)+' 版）':''),'link','inline');
+return `<div class="deliver">${kind===2&&isDoc(id)?`<button class="peek" data-do="${open}" aria-label="预览${file}"><div class="mini-doc">${doc(id)}</div><span class="overlay">打开预览</span></button>`:''}<div class="file-foot"><button data-do="${open}" class="mini-file">${kind===1||!isDoc(id)?mark(id):''}${identity(id)}</button>${ico('download:'+id,'下载'+file,'down')}</div></div>`
+}
+function msg(t,kind,index){
+let file=t.id?attachment(t.id,kind):'';
+let text=t.txt+(file&&kind===0?` ${file}`:'');
+return (t.ask?`<div class="user">${safe(t.ask)}</div>`:'')+`<div class="reply"><div class="speaker">${I('star')}协作助手<small>${t.time||'刚刚'}</small></div>${t.first?'<details class="fold"><summary>已整理 8 份访谈记录</summary><p>归纳导出障碍，核对引文，整理了 3 页简报。示例已去除个人信息。</p></details>':''}<p>${text}</p>${kind>0?file:''}${t.batch?`<div class="batch"><details><summary>另有 2 份配套文件 · 展开</summary>${attachment('aux',1)}${attachment('src',1)}</details></div>`:''}${t.audit?t.result?`<div class="chat-result">${I('check')}${t.result}</div>`:`<div class="reviewbox">这份简报可以通过验收吗？<div class="row">${btn('open:'+t.id,'查看简报','eye','link')}${btn('decline:'+index,'需要修改')}${btn('accept:'+index,'确认通过','','btn mini primary')}</div></div>`:''}</div>`
+}
+function lanes(){
+let visible=form===3?[0,1,2]:[form];
+$('#lanes').innerHTML=visible.map(i=>`<div class="lane ${types[i]}"><div class="chat-head"><span>${I(['link','card','pic'][i])}${names[i]}<small>整理访谈简报</small></span>${btn('history:'+i,'回看开头','up','','aria-label="回看开头"')}</div><div class="scroller" aria-label="${names[i]}的会话记录" tabindex="0"><div class="thread">${turns.map((e,n)=>msg(e,i,n)).join('')}</div></div></div>`).join('');
+$('#space').classList.toggle('multi',form===3);
+}
+function endScroll(){for(let sc of $$('.scroller'))sc.scrollTop=sc.scrollHeight}
+function notify(t){if(t)hint=t;$('#notice').innerHTML=I('info')+`<span>${hint}</span>`;
+$('#hint').textContent=(form===3?'三栏共用预览区。':'')+(mobile.matches?'窄屏预览会覆盖会话，关闭后返回。':closed?'点击文件可重新打开，继续生成不会自动弹出。':'切换样式保留当前内容，切换预览方式会从首次交付重演。')}
+function side(){
+let s=$('#side');
+s.hidden=!opened;$('#space').classList.toggle('has-side',!!opened);
+$('#convo').inert=mobile.matches&&!!opened;
+if(!opened){s.innerHTML='';return}
+let id=opened,is=isDoc(id),name=label(id),f=is?null:data(id);
+s.innerHTML=`<div class="side-head">${I(is?'file':'table')}<b title="${name}">${name}</b>${ico('download:'+id,'下载当前文件','down')}${ico('close','关闭预览','x')}</div>
+<div class="viewer">${is?`<div class="paper">${doc(id,page)}</div>`:`<div class="supplement"><h3>${f.title}</h3>${[f.head,...f.rows].map(r=>`<div class="datarow">${r.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div>`}</div>
+<div class="navdoc">${is?`${btn('prev','<span>上一页</span>','prev','subtle',page===0?'disabled aria-label="上一页"':'aria-label="上一页"')}<div class="row">${[0,1,2].map(p=>btn('page:'+p,p+1,'','',`aria-pressed="${page===p}" aria-label="第 ${p+1} 页"`)).join('')}</div>${btn('next','<span>下一页</span>','next','subtle',page===2?'disabled aria-label="下一页"':'aria-label="下一页"')}`:`<span>${meta(id)}</span>${btn('open:'+current(),'返回简报','file','link')}`}</div>`;
+}
+function controls(){
+$('#forms').innerHTML=forms.map((n,i)=>btn('form:'+i,n,['link','card','pic','three'][i],'',`aria-pressed="${form===i}"`)).join('');
+$('#modes').innerHTML=['手动打开','自动打开'].map((n,i)=>btn('mode:'+i,n,i?'side':'hand','',`aria-pressed="${+auto===i}"`)).join('')
+}
+function paint(t){
+controls();lanes();side();notify(t);endScroll()
+}
+function first(){
+version=1;closed=false;page=0;opened=auto?current():'';selection='';
+turns=[{ask:'这 8 份访谈里，用户为什么会放弃导出？',time:'10:20',txt:'5 位受访者提到步骤太多，另外 3 位关心保存位置、权限和格式设置。'},
+{ask:'整理成 3 页简报，先给我看草稿，不要发布。',time:'10:22',txt:'我会保留关键数据和访谈摘录，只在副本中处理个人信息。'},
+{first:true,txt:'简报已生成。第 2 页是原因分析，第 3 页是改进建议。',id:'v1'}];
+$('#ask').value='';$('#send').disabled=true;
+paint(auto?'主成果已自动打开。试试翻到第 2 页，或关闭预览后点「生成新版」。':'附件已交付，预览保持关闭。点击文件名、卡片或缩略图打开。')
+}
+function openItem(id){
+if(opened!==id)page=0;
+let atEnd=$$('.scroller').map(sc=>sc.scrollHeight-sc.clientHeight-sc.scrollTop<30);
+opened=id;closed=false;side();notify('已按你的选择打开「'+label(id)+'」。'+(isDoc(id)?'可翻页查看，也可下载 HTML。':'生成新简报时会保留当前文件。'));
+$$('.scroller').forEach((sc,i)=>{if(atEnd[i])sc.scrollTop=sc.scrollHeight})
+}
+function closeItem(){
+opened='';closed=true;page=0;side();notify('已关闭预览。本轮后续更新只在会话里提示，点击文件可重新打开。')
+}
+function update(kind,ask){
+let previous=current(),heads={rev:'把改进建议放到首页，再加上验证指标。',batch:'把最新简报、明细和原始记录一起给我。',aux:'再给我一份访谈分析明细。',audit:'把最新一版交给我验收。'};
+if(kind==='rev'){
+version++;
+for(let t of turns)if(t.audit&&!t.result)t.result='此版已由新稿替代'
+}
+let id=kind==='aux'?'aux':current();
+let t={ask:ask||heads[kind],id,txt:{rev:`第 ${version} 版已保存。首页突出改进方向，第 3 页列出验证指标。`,batch:'主简报和 2 份配套文件已整理好。',aux:'补充的明细表包含 8 条访谈记录。',audit:'这份简报等待你验收，确认前不会发布。'}[kind]};
+if(kind==='batch')t.batch=true;
+if(kind==='audit'){t.audit=true;for(let e of turns)if(e.audit&&!e.result)e.result='已重新提交验收'}
+turns.push(t);
+let info;
+if(kind==='aux')info='明细属于辅助附件，先留在对话中。'+(opened?'当前预览保持不变。':'点击明细即可查看。');
+else if(closed)info='你已经主动关闭预览。新消息保留文件入口，不再自动展开。';
+else if(opened&&opened!==previous)info='你正在查看其他文件，预览保持不变。点击新交付的附件可切换。';
+else if(opened===previous){
+opened=id;info=kind==='rev'?`简报已原位更新至第 ${version} 版，当前仍在第 ${page+1} 页。`:kind==='batch'?'保留正在看的主成果，其余两份文件收进会话列表。':'预览保持打开，验收需在会话中单独确认。'
+}else if(auto){opened=id;page=0;info=kind==='batch'?'只打开主简报，另外两份文件可在列表中选择。':'自动展示主文件，打开预览不会代替验收。'}
+else info='手动模式下，新文件留在会话里。点击附件打开预览。';
+paint(info)
+}
+function runCase(k){
+form=2;auto=true;first();
+if(k==='dismiss'){closeItem();update('rev')}
+if(k==='keep'){openItem('src');update('rev')}
+if(k==='same'){page=1;update('rev')}
+if(k==='many'){opened='';update('batch')}
+if(k==='review'){update('audit')}
+jump()
+}
+function download(id,announce=true){
+let csv=!isDoc(id),f=csv?data(id):null;
+let txt=csv?'\ufeff'+[f.head,...f.rows].map(r=>r.join(',')).join('\r\n'):`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>导出体验调研简报</title><style>body{margin:0;background:#e9eeef}.page{container-type:inline-size;margin:20px auto;width:94%;max-width:920px;break-after:page}${reportCSS}</style><body>${[0,1,2].map(p=>`<div class="page">${doc(id,p)}</div>`).join('')}</body></html>`;
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:csv?'text/csv;charset=utf-8':'text/html;charset=utf-8'}));a.download=csv?label(id):`导出体验调研简报-第${id.slice(1)}版.html`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);if(announce)notify('已请求下载「'+label(id)+'」。下载不会改变当前预览。')
+}
+function send(){
+let text=$('#ask').value.trim();if(!text)return;
+$('#ask').value='';$('#send').disabled=true;
+if(/关闭|收起/.test(text))return closeItem();
+if(/打开|查看|预览/.test(text))return openItem(/原始/.test(text)?'src':/明细/.test(text)?'aux':current());
+if(/批量|一起|打包/.test(text))return update('batch',text);
+if(/明细|表格/.test(text))return update('aux',text);
+if(/验收|确认/.test(text))return update('audit',text);
+if(/改|更|生成|新|版本/.test(text))return update('rev',text);
+turns.push({ask:text,txt:'这是本地交互演示。可以试试「生成新版」「补充明细」「批量交付」或「请求验收」。'});paint('本地示例只响应预设操作，不会调用模型或发送消息。')
+}
+function jump(){$('#lab').scrollIntoView({block:'start'});endScroll()}
+function action(s,b){
+let [k,v,m]=s.split(':');
+switch(k){
+case 'try':form=+v;auto=+m===1;first();jump();break;
+case 'demo':form=mq.matches?2:3;auto=true;first();jump();break;
+case 'back':window.scrollTo(0,0);break;
+case 'case':runCase(v);break;
+case 'reset':first();break;
+case 'form':form=+v;paint('已切换附件样式，文件内容和预览状态保持不变。点「重演当前组合」可从交付时重新体验。');break;
+case 'mode':auto=!!+v;first();break;
+case 'open':origin=b;openItem(v);break;
+case 'close':closeItem();if(origin?.isConnected)origin.focus({preventScroll:true});break;
+case 'download':download(v);break;
+case 'next':case 'prev':case 'page':page=k==='page'?+v:Math.max(0,Math.min(2,page+(k==='prev'?-1:1)));side();break;
+case 'history':{let sc=b.closest('.lane').querySelector('.scroller');let bottom=sc.scrollTop<10;sc.scrollTop=bottom?sc.scrollHeight:0;break}
+case 'rev':case 'aux':case 'batch':case 'audit':update(k);break;
+case 'send':send();break;
+case 'accept':case 'decline':turns[+v].result=k==='accept'?'已通过验收，未发布':'已退回修改，未发布';paint('已记录模拟验收结果。预览、验收和发布是三个独立动作。');break
+}}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(b)action(b.dataset.do,b)});
+document.addEventListener('scroll',e=>{let sc=e.target;if(sc.classList?.contains('scroller')){
+let button=sc.closest('.lane').querySelector('.chat-head button');let top=sc.scrollTop<10;
+button.hidden=sc.scrollHeight<=sc.clientHeight+2;button.innerHTML=I(top?'down':'up')+(top?'回到最新':'回看开头');button.setAttribute('aria-label',top?'回到最新':'回看开头')}},true);
+$('#ask').oninput=()=>{$('#send').disabled=!$('#ask').value.trim()};
+document.addEventListener('keydown',e=>{if(e.isComposing||e.target.closest('#role-demo'))return;if(e.target===$('#ask')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();return}
+if(opened&&e.key==='Escape')closeItem();if(opened&&isDoc(opened)&&e.target!==$('#ask')&&['ArrowLeft','ArrowRight'].includes(e.key))action(e.key==='ArrowLeft'?'prev':'next')});
+mq.addEventListener('change',()=>{if(mq.matches&&form===3){form=2;paint('窄屏切换为单栏。可逐个选择附件样式。')}});
+mobile.addEventListener('change',()=>{side();notify();endScroll()});
+intro();first();window.addEventListener('load',endScroll)
+
+</script>
+<script>
+
+(()=>{
+const tasks=[
+{title:'只要简报',ask:'用这 8 份访谈做一份 3 页简报，只交付简报。',report:true,reason:'用户只要求交付简报。明细用于核对统计口径，完成汇总后无需单独交付。'},
+{title:'附明细备查',ask:'做一份 3 页简报，再附上分析明细供我备查。',report:true,support:true,reason:'“附上备查”说明明细需要交付，方便查证简报中的数字，无需单独验收。'},
+{title:'先验收明细',ask:'先给我核对访谈分析明细。我确认后，你再生成 3 页简报。',report:true,gate:true,reason:'“确认后再生成”设定了验收节点。当前先交付明细，简报等待确认。'},
+{title:'只要明细',ask:'只做一份访谈分析明细表，逐条列出反馈和主题。不用写简报。',primary:true,reason:'明细是用户唯一指定的交付物。即使用轻量卡片展示，也可以优先预览。'},
+{title:'两份都交付',ask:'简报和逐条分析明细都要单独交付，先让我看简报。',primary:true,report:true,reason:'两份文件都要独立使用，均为主成果。用户指定先看简报，所以只自动打开简报。'},
+{title:'用途不明确',ask:'把这 8 份访谈整理一下，帮我看下主要问题。',reason:'用户尚未指定交付形式。保留已有的整理结果，先询问需要什么，不自动打开。'}
+];
+const roles={
+mid:['中间文档','a','折叠记录 · 按需查看'],
+aux:['辅助成果','b','轻量卡片 · 手动打开'],
+stage:['阶段性主成果','hy','轻量卡片 · 等待验收'],
+primary:['主成果','hy','轻量卡片 · 可预览'],
+main:['主成果','hy','缩略卡片 · 可预览'],
+wait:['待生成','r-neutral','需先确认明细'],
+past:['阶段成果 · 已确认','b','历史消息 · 可回看'],
+ref:['引用资料','r-neutral','正文链接 · 按需查看'],
+unknown:['待确认','r-attention','轻量入口 · 等待明确用途']
+};
+let which=0,policy=0,accepted=false,docID='',pg=0,reviewed=false;
+const rButton=(act,text,cls='',attr='')=>`<button data-r="${act}" class="${cls}" ${attr}>${text}</button>`;
+const roleButton=(i,label)=>rButton('task:'+i,label,'btn mini');
+const currentCase=()=>tasks[which];
+function judge(t){
+let detailRole=t.gate?(accepted?'past':'stage'):t.primary?'primary':t.support?'aux':t.report?'mid':'unknown';
+let reportRole=t.report?t.gate&&!accepted?'wait':'main':null;
+let first=detailRole==='stage'?'aux':reportRole==='main'?'v1':detailRole==='primary'?'aux':'';
+return {detailRole,reportRole,first}
+}
+function reasonFor(t){
+return accepted?'明细已验收，简报成为当前主成果。已确认的明细仍可回看。':t.reason
+}
+function classify(id,key,reason,focus=false){
+const [title,color,view]=roles[key];
+return `<div class="r-file ${color} ${focus?'is-focus':''}" data-role="${key}"><b>${label(id)}</b><span class="r-badge">${title}</span><p>${reason}</p><p class="r-detail">${view}</p></div>`
+}
+function listFiles(){
+const t=currentCase(),{detailRole,reportRole}=judge(t);
+$('.r-analysis').innerHTML=`<div class="r-band">文件角色<small>${reportRole?3:2} 个条目</small></div><div class="r-scroll r-files">`+
+classify('aux',detailRole,reasonFor(t),true)+
+(reportRole?classify('v1',reportRole,reportRole==='wait'?'先核对明细，再生成简报。':which===4?'用户要求优先看这份简报。':'用户要交付的 3 页简报。'):'')+
+classify('src','ref','用户提供的原件，保留不变。')+'</div>'
+}
+function chatFile(id,type){
+return attachment(id,type).replaceAll('data-do="','data-r="')
+}
+function previewFeedback(t){
+
+$('#r-reason').innerHTML=I('info')+`<span>${t}</span>`
+}
+function deliver(){
+const {first,detailRole}=judge(currentCase());
+const prev=docID;
+if(policy===2){docID='src';previewFeedback('保留正在查看的原始记录。文件角色不变，想看新文件可点会话里的附件。')}
+else if(policy===1){docID='';previewFeedback('用户已关闭预览。只在会话中交付文件，需要时可手动打开。')}
+else if(!first){docID='';previewFeedback('先确认用户意图。请在会话中选择需要的交付物，观察文件角色如何变化。')}
+else if(accepted&&prev&&prev!=='aux'){previewFeedback('简报已生成。保留你正在阅读的其他文件，可从会话中打开简报。')}
+else {
+docID=first;
+previewFeedback(detailRole==='stage'?'先预览明细，等待确认。只有点击「确认明细，生成简报」才会继续。':first==='aux'?'自动预览明细表，这是本轮指定的主成果。':detailRole==='primary'?'已按要求先打开简报。明细同样是主成果，点击卡片即可切换。':accepted?'明细已确认，自动打开新生成的简报。':'自动预览主成果「导出体验调研简报」。'+(detailRole==='mid'?'分析明细收进执行记录。':'配套明细留在会话中。'))
+}
+pg=0
+}
+function renderChat(){
+let t=currentCase(),{detailRole}=judge(t);
+const speaker=`<div class="speaker">${I('star')}协作助手</div>`;
+let body=`<div class="user">${t.ask}</div>${speaker}`;
+let quick='';
+if(detailRole==='unknown'){
+body+=`<p>8 位受访者中，5 位提到导出步骤太多。我已整理好逐条记录。你希望我交付什么？</p>${chatFile('aux',1)}<div class="r-actions">${roleButton(0,'只要简报')}${roleButton(1,'附明细备查')}${roleButton(3,'只要明细')}</div>`;
+quick=rButton('task:2','先让我核对明细')
+}else if(detailRole==='stage'){
+body+=`<p>明细已整理好。请检查 8 条反馈的主题分类，我会等你确认后再写简报。</p>${chatFile('aux',1)}
+<div class="r-actions">${rButton('approve','确认明细，生成简报','btn mini primary')}${rButton('change','请复核分类','btn mini')}</div>`+(reviewed?'<p class="r-hint">已按原始访谈复核，5 条与导出步骤有关。暂未生成简报。</p>':'');
+quick=rButton('task:1','改为附明细备查')
+}else if(detailRole==='primary'&&!t.report){
+body+=`<p>8 条反馈已逐条归类。按你的要求，本次只交付明细表。</p>${chatFile('aux',1)}`;
+quick=rButton('task:4','再加一份简报')
+}else {
+if(accepted)body+=`<div class="r-pass">${I('check')}明细已确认 ${chatFile('aux',0)}</div>`;
+if(detailRole==='mid')body+=`<details class="fold"><summary>执行记录 · 已汇总 8 份访谈</summary><p>为核对统计结果，我生成了 ${chatFile('aux',0)}。这份工作记录可随时查看。</p></details>`;
+body+=`<p>已生成 3 页简报。第 2 页分析导出障碍，第 3 页是改进建议。</p>${chatFile('v1',2)}`;
+if(['aux','primary'].includes(detailRole))body+=`<p class="r-hint">${detailRole==='aux'?'配套材料 · 供查证使用':'第二份主成果 · 可独立使用'}</p>${chatFile('aux',1)}`;
+quick=(which===0?rButton('task:1','把明细也附上'):rButton('task:0','只保留简报'))+rButton('task:2','先让我确认明细')
+}
+$('#r-chat').classList.toggle('has-two',detailRole==='aux'||detailRole==='primary'&&t.report);
+$('#r-chat').innerHTML=`<div class="r-band"><span>整理访谈简报</span>${rButton('open:src',I('link')+'原始访谈记录','link')}</div><div class="r-scroll"><div class="r-body">${body}</div></div><div class="r-prompts"><small>更改要求</small>${quick}${which!==3?rButton('task:3','只交明细'):''}</div>`;
+}
+function preview(){
+const s=$('#r-preview'),id=docID;
+s.hidden=!id;$('#r-work').classList.toggle('no-preview',!id);
+if(!id){s.innerHTML='';return}
+const f=isDoc(id)?null:data(id),header=`<div class="side-head">${I(f?'table':'file')}<b>${label(id)}</b>${rButton('download:'+id,I('down'),'icon','title="下载示例" aria-label="下载示例"')}${rButton('close',I('x'),'icon','title="关闭本轮预览" aria-label="关闭本轮预览"')}</div>`;
+let body=f?`<div class="supplement"><h3>${f.title}</h3>${[f.head,...f.rows].map(row=>`<div class="datarow">${row.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div>`:`<div class="paper">${doc(id,pg)}</div>`;
+let links=f?`<span>${meta(id)}</span>`:`<div class="row">${[0,1,2].map((p)=>rButton('page:'+p,p+1,'',`aria-label="简报第 ${p+1} 页" aria-pressed="${pg===p}"`)).join('')}</div>`;
+s.innerHTML=header+`<div class="viewer">${body}</div><div class="navdoc">${links}${rButton('return','回到会话 ↑','link r-mobile-back')}<small class="r-role-label">${id==='src'?'用户原件':id==='v1'?'主成果':roles[judge(currentCase()).detailRole][0]}</small></div>`
+}
+function options(){
+$('#r-tasks').innerHTML=tasks.map((t,i)=>rButton('task:'+i,`<span>${i+1}</span>${t.title}`,'',`aria-pressed="${which===i}"`)).join('');
+$('#r-states').innerHTML=['空闲','刚关闭预览','在看原始资料'].map((s,i)=>rButton('state:'+i,s,'',`aria-pressed="${policy===i}"`)).join('')
+}
+function redraw(){
+options();listFiles();renderChat();preview()
+}
+function choose(i,p=policy){
+which=i;policy=p;accepted=false;reviewed=false;docID='';deliver();redraw()
+}
+function goTo(id){document.getElementById(id).scrollIntoView({block:'start'})}
+function previewMobile(){if(mobile.matches)goTo('r-preview')}
+function handle(key){
+const [op,x]=key.split(':');
+if(op==='jump')return goTo(x);
+if(op==='example'){choose(+x,0);goTo('role-demo');return}
+if(op==='task'){choose(+x);return}
+if(op==='reset'){choose(0,0);return}
+if(op==='state'){policy=+x;docID='';deliver();options();preview();return}
+if(op==='close'){docID='';policy=1;options();preview();previewFeedback('你已关闭预览。更改任务要求后，文件仍会交付，预览保持关闭。');if(mobile.matches)goTo('r-chat');return}
+if(op==='open'){docID=x;pg=0;preview();previewFeedback(`手动打开「${label(x)}」。查看文件不会改变角色，也不会自动通过验收。`);previewMobile();return}
+if(op==='page'){pg=+x;preview();return}
+if(op==='return')return goTo('r-chat');
+if(op==='change'){reviewed=true;renderChat();previewFeedback('分类已复核，仍在等待用户确认。');return}
+if(op==='approve'&&currentCase().gate&&!accepted){
+accepted=true;
+if(docID==='aux')policy=0;
+if(docID==='src')policy=2;
+deliver();redraw();return
+}
+if(op==='download'){
+download(x,false);
+previewFeedback(`已请求下载「${label(x)}」。预览保持不变。`)
+}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)handle(b.dataset.r)});
+document.addEventListener('keydown',e=>{
+if(!e.target.closest('#role-demo')||!docID)return;
+if(e.key==='Escape')handle('close')
+});
+choose(0,0)
+})();
+
+
+</script></body></html>
